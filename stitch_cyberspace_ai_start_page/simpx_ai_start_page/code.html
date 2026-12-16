@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMPx — Matrix AI Start Page</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-primary': '#41F364',
+        'dark-on-primary': '#00390E',
+        'dark-primary-container': '#00D64B',
+        'dark-on-primary-container': '#005619',
+        'dark-secondary': '#85DA86',
+        'dark-on-secondary': '#00390E',
+        'dark-secondary-container': '#03631F',
+        'dark-on-secondary-container': '#88DD89',
+        'dark-tertiary': '#FFC9BE',
+        'dark-on-tertiary': '#581D11',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0D150C',
+        'dark-on-background': '#DBE6D6',
+        'dark-surface': '#0D150C',
+        'dark-surface-container-lowest': '#081008',
+        'dark-surface-container-low': '#151E14',
+        'dark-surface-container': '#192218',
+        'dark-surface-container-high': '#232C22',
+        'dark-surface-container-highest': '#2E372C',
+        'dark-on-surface': '#DBE6D6',
+        'dark-on-surface-variant': '#BBCBB6',
+        'dark-outline': '#859581',
+        'dark-outline-variant': '#3C4B3A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div class="relative min-h-[1024px] flex flex-col justify-between bg-dark-surface overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Matrix Digital Rain Canvas -->
+    <canvas id="matrix-rain" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none opacity-[0.14]"></canvas>
+
+    <!-- Foreground Shell -->
+    <div class="relative z-10 min-h-[1024px] flex flex-col justify-between px-gutter-lg py-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Bar -->
+      <header class="w-full flex items-center justify-between gap-gutter-md">
+        <!-- Sidebar Toggle -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[20px]">dock_to_right</span>
+        </button>
+
+        <!-- Upgrade Plan Pill -->
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-4 py-1.5 rounded-full bg-dark-secondary-container/40 border border-dark-primary/30 text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-secondary-container/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Upgrade your plan</span>
+        </button>
+
+        <!-- System Status Tag -->
+        <span class="hidden sm:inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-primary/80 tabular-nums" data-design-text-token="mono-sm">
+          SYS.ONLINE
+        </span>
+      </header>
+
+      <!-- Centered Hero Workspace -->
+      <main class="w-full max-w-[760px] mx-auto flex flex-col items-center gap-gutter-lg my-auto py-gutter-xl">
+
+        <!-- SIMPx Matrix Wordmark -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <div class="flex items-center justify-center gap-gutter-xs">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-dark-primary tracking-widest uppercase select-none">SIMPx</h1>
+            <span aria-hidden="true" class="font-mono text-display-lg text-dark-primary">_</span>
+          </div>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant tracking-wider" data-design-text-token="mono-sm">NEURAL TERMINAL · MATRIX PROTOCOL</span>
+        </div>
+
+        <!-- Prompt Composer + Attached Utility Strip -->
+        <div class="w-full flex flex-col items-center">
+          <form id="simpx-composer" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full p-4 rounded-xl bg-dark-surface-container/95 border border-dark-outline-variant shadow-[0_0_36px_-10px_rgba(65,243,100,0.18)] flex flex-col justify-between gap-gutter-md min-h-[124px] focus-within:border-dark-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-md text-dark-primary select-none" aria-hidden="true">&gt;_</span>
+              <input id="simpx-input" type="search" aria-label="Ask SIMPx or type slash for plugins and skills" placeholder="Type &#34;/&#34; to invoke plugins and skills" class="w-full border-0 bg-transparent text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-lg focus:ring-0 p-1">
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <!-- Left: Add / Attach -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Attach file or context" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+              </button>
+
+              <!-- Right: Mode Toggle + Mic + Send -->
+              <div class="flex items-center gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs px-1.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant/60" role="group" aria-label="Reasoning speed">
+                  <button type="button" data-speed="Instant" aria-pressed="true" class="speed-btn px-2.5 py-0.5 rounded-full font-label text-label-lg bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                    <span data-design-text-token="label-lg">Instant</span>
+                  </button>
+                  <button type="button" data-speed="High" aria-pressed="false" class="speed-btn px-2.5 py-0.5 rounded-full font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                    <span data-design-text-token="label-lg">High</span>
+                  </button>
+                </div>
+
+                <button type="button" aria-label="Voice input" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <span class="material-symbols-outlined text-[20px]">mic</span>
+                </button>
+
+                <button id="simpx-submit" type="submit" aria-label="Send prompt" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Attached Sub-bar: New project, Plugins, Use desktop app -->
+          <div class="w-[94%] px-4 py-2.5 rounded-b-lg bg-dark-surface-container-low/95 border-x border-b border-dark-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-primary font-body text-body-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder</span>
+                <span data-design-text-token="body-sm">New project</span>
+              </button>
+
+              <button type="button" class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-primary font-body text-body-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+                <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">extension</span>
+                <span data-design-text-token="body-sm">Plugins</span>
+              </button>
+            </div>
+
+            <button type="button" class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-primary font-body text-body-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">laptop_mac</span>
+              <span data-design-text-token="body-sm">Use desktop app</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Status Toast (hidden by default) -->
+        <p id="simpx-status" hidden class="font-mono text-mono-sm text-dark-primary text-center" data-design-text-token="mono-sm"></p>
+
+      </main>
+
+      <!-- Bottom Footer -->
+      <footer class="w-full flex items-center justify-center py-2">
+        <button type="button" class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-primary font-body text-body-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm px-2 py-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="body-sm">Explore inspiration</span>
+        </button>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Subtle Matrix digital rain backdrop
+      const canvas = document.getElementById('matrix-rain');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        const chars = '01アイウエオカキクケコSIMPX$#@*';
+        const fontSize = 14;
+        let columns = 0;
+        let drops = [];
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          columns = Math.floor(canvas.width / fontSize);
+          drops = Array.from({ length: columns }, function () {
+            return Math.floor(Math.random() * (canvas.height / fontSize));
+          });
+        }
+
+        function drawFrame() {
+          ctx.fillStyle = 'rgba(13, 21, 12, 0.08)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#41F364';
+          ctx.font = fontSize + 'px "Space Mono", monospace';
+          for (let i = 0; i < drops.length; i++) {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+              drops[i] = 0;
+            }
+            drops[i]++;
+          }
+        }
+
+        resize();
+        drawFrame();
+        window.addEventListener('resize', resize);
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setInterval(drawFrame, 70);
+        }
+      }
+
+      const input = document.getElementById('simpx-input');
+      const form = document.getElementById('simpx-composer');
+      const status = document.getElementById('simpx-status');
+      const speedBtns = document.querySelectorAll('.speed-btn');
+
+      speedBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          speedBtns.forEach(function (other) {
+            const isTarget = other === btn;
+            other.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+            if (isTarget) {
+              other.classList.add('bg-dark-primary', 'text-dark-on-primary');
+              other.classList.remove('text-dark-on-surface-variant');
+            } else {
+              other.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+              other.classList.add('text-dark-on-surface-variant');
+            }
+          });
+        });
+      });
+
+      if (form && input && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = input.value.trim();
+          if (!val) {
+            input.focus();
+            return;
+          }
+          status.textContent = 'DISPATCHED TO MATRIX NODE — "' + val + '"';
+          status.hidden = false;
+          input.value = '';
+        });
+      }
+    })();
+  </script>
+
+</body></html>

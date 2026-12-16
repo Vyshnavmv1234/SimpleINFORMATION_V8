@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMPx — Matrix Response</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-primary': '#41F364',
+        'dark-on-primary': '#00390E',
+        'dark-primary-container': '#00D64B',
+        'dark-on-primary-container': '#005619',
+        'dark-secondary': '#85DA86',
+        'dark-on-secondary': '#00390E',
+        'dark-secondary-container': '#03631F',
+        'dark-on-secondary-container': '#88DD89',
+        'dark-tertiary': '#FFC9BE',
+        'dark-on-tertiary': '#581D11',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0D150C',
+        'dark-on-background': '#DBE6D6',
+        'dark-surface': '#0D150C',
+        'dark-surface-container-lowest': '#081008',
+        'dark-surface-container-low': '#151E14',
+        'dark-surface-container': '#192218',
+        'dark-surface-container-high': '#232C22',
+        'dark-surface-container-highest': '#2E372C',
+        'dark-on-surface': '#DBE6D6',
+        'dark-on-surface-variant': '#BBCBB6',
+        'dark-outline': '#859581',
+        'dark-outline-variant': '#3C4B3A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div class="relative min-h-[1024px] flex flex-col justify-between bg-dark-surface overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Matrix Digital Rain Canvas -->
+    <canvas id="matrix-rain" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none opacity-[0.09]"></canvas>
+
+    <!-- Foreground Shell -->
+    <div class="relative z-10 min-h-[1024px] flex flex-col justify-between px-gutter-lg py-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Bar -->
+      <header class="w-full flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]">dock_to_right</span>
+          </button>
+
+          <span class="font-display text-headline-md text-dark-primary tracking-wider uppercase" data-design-text-token="headline-md">SIMPx</span>
+          <span class="hidden sm:inline-flex font-mono text-mono-sm text-dark-on-surface-variant px-2 py-0.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant/60 tabular-nums" data-design-text-token="mono-sm">SESSION #0x4F2</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-dark-secondary-container/40 border border-dark-primary/30 text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-secondary-container/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Upgrade your plan</span>
+          </button>
+
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-md bg-dark-surface-container border border-dark-outline-variant/60 text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_square</span>
+            <span data-design-text-token="label-lg">New query</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Response Stream -->
+      <main id="response-stream" class="w-full max-w-[760px] mx-auto flex-1 flex flex-col gap-gutter-lg py-gutter-lg">
+
+        <!-- User Question Block -->
+        <section aria-label="User question" class="flex flex-col items-end gap-gutter-xs">
+          <div class="max-w-[85%] px-4 py-3 rounded-xl bg-dark-surface-container-high border border-dark-outline-variant/70 text-dark-on-surface">
+            <p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+              How does sparse attention reduce KV-cache memory during long-context inference?
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">USER · 09:47 AM · INSTANT</span>
+        </section>
+
+        <!-- SIMPx Matrix Response Block -->
+        <article aria-label="SIMPx response" class="p-6 rounded-xl bg-dark-surface-container/95 border border-dark-outline-variant shadow-[0_0_32px_-12px_rgba(65,243,100,0.14)] flex flex-col gap-gutter-md">
+          <!-- Response Header -->
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-2 border-b border-dark-outline-variant/50">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-dark-primary text-dark-on-primary font-mono text-mono-sm font-bold">S</span>
+              <span class="font-headline text-headline-md text-dark-primary" data-design-text-token="headline-md">SIMPx</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">MATRIX-4.5 · 42MS</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-dark-secondary-container/40 text-dark-primary font-mono text-mono-sm" data-design-text-token="mono-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span>3 SOURCES</span>
+            </span>
+          </header>
+
+          <!-- Direct Answer -->
+          <div class="flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-lg text-dark-on-surface text-pretty max-w-prose" data-design-text-token="body-lg">
+              Sparse attention reduces KV-cache memory by storing keys and values only for a bounded subset of tokens—typically a local sliding window plus a small set of global attention sinks—instead of retaining the full sequence history.
+            </p>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              This bounds per-layer cache growth from linear O(N) in sequence length to constant O(W + S), allowing 128K+ token streams to fit inside single-GPU VRAM without paging.
+            </p>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="overflow-x-auto rounded-lg border border-dark-outline-variant/60 bg-dark-surface-container-low">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-dark-outline-variant/60">
+                  <th class="px-4 py-2.5 font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">ATTENTION MODE</th>
+                  <th class="px-4 py-2.5 font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">KV CACHE</th>
+                  <th class="px-4 py-2.5 font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">128K VRAM</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-dark-outline-variant/40">
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Dense Causal</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-md text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">O(N)</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-md text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">64.0 GB</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Sliding Window (4K)</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">O(W)</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">2.0 GB</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Block-Sparse + Sinks</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">O(W + S)</td>
+                  <td class="px-4 py-2.5 font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">2.4 GB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Code Snippet Block -->
+          <div class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant/60 overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 bg-dark-surface-container-low border-b border-dark-outline-variant/50">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">kv_cache_policy.py</span>
+              <button id="copy-code-btn" type="button" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-primary hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+                <span id="copy-code-label" data-design-text-token="mono-sm">COPY</span>
+              </button>
+            </div>
+            <pre class="p-4 overflow-x-auto font-mono text-mono-md text-dark-primary leading-relaxed"><code>def evict_kv_blocks(cache, window=4096, sinks=64):
+    if cache.seq_len &lt;= window + sinks:
+        return cache
+    return concat(cache[:sinks], cache[-window:])</code></pre>
+          </div>
+
+          <!-- Response Actions & Follow-up Chips -->
+          <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-md bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg">Copy answer</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-md bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">Regenerate</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-followup="Show a PyTorch benchmark comparing Dense vs Block-Sparse throughput" class="followup-chip px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant/60 text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-lg">Show PyTorch benchmark</span>
+              </button>
+              <button type="button" data-followup="Compare this with Ring Attention across multi-GPU nodes" class="followup-chip px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant/60 text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-lg">Compare Ring Attention</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+      </main>
+
+      <!-- Bottom Follow-up Composer -->
+      <div class="w-full max-w-[760px] mx-auto pb-2">
+        <form id="followup-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full p-3.5 rounded-xl bg-dark-surface-container/95 border border-dark-outline-variant shadow-[0_0_28px_-10px_rgba(65,243,100,0.16)] flex items-center gap-gutter-sm focus-within:border-dark-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-mono text-mono-md text-dark-primary select-none pl-1" aria-hidden="true">&gt;_</span>
+          <input id="followup-input" type="search" aria-label="Ask a follow-up question" placeholder="Ask a follow-up or type &#34;/&#34; for plugins..." class="flex-1 border-0 bg-transparent text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:ring-0 p-1">
+          <button type="submit" aria-label="Send follow-up" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Subtle Matrix digital rain backdrop
+      const canvas = document.getElementById('matrix-rain');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        const chars = '01アイウエオカキクケコSIMPX$#@*';
+        const fontSize = 14;
+        let columns = 0;
+        let drops = [];
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          columns = Math.floor(canvas.width / fontSize);
+          drops = Array.from({ length: columns }, function () {
+            return Math.floor(Math.random() * (canvas.height / fontSize));
+          });
+        }
+
+        function drawFrame() {
+          ctx.fillStyle = 'rgba(13, 21, 12, 0.08)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#41F364';
+          ctx.font = fontSize + 'px "Space Mono", monospace';
+          for (let i = 0; i < drops.length; i++) {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+              drops[i] = 0;
+            }
+            drops[i]++;
+          }
+        }
+
+        resize();
+        drawFrame();
+        window.addEventListener('resize', resize);
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setInterval(drawFrame, 70);
+        }
+      }
+
+      const copyBtn = document.getElementById('copy-code-btn');
+      const copyLabel = document.getElementById('copy-code-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          copyLabel.textContent = 'COPIED';
+          setTimeout(function () {
+            copyLabel.textContent = 'COPY';
+          }, 1500);
+        });
+      }
+
+      const followupInput = document.getElementById('followup-input');
+      const followupForm = document.getElementById('followup-form');
+      const stream = document.getElementById('response-stream');
+
+      document.querySelectorAll('.followup-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const text = chip.getAttribute('data-followup');
+          if (followupInput && text) {
+            followupInput.value = text;
+            followupInput.focus();
+          }
+        });
+      });
+
+      if (followupForm && followupInput && stream) {
+        followupForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = followupInput.value.trim();
+          if (!val) {
+            followupInput.focus();
+            return;
+          }
+          const q = document.createElement('section');
+          q.className = 'flex flex-col items-end gap-gutter-xs';
+          q.innerHTML =
+            '<div class="max-w-[85%] px-4 py-3 rounded-xl bg-dark-surface-container-high border border-dark-outline-variant/70 text-dark-on-surface">' +
+            '<p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg"></p></div>' +
+            '<span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">USER · JUST NOW</span>';
+          q.querySelector('p').textContent = val;
+          stream.appendChild(q);
+          followupInput.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
