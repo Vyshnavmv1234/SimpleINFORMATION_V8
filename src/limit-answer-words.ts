@@ -1,4 +1,4 @@
-const MAX_ANSWER_WORDS = 200;
+const MAX_ANSWER_WORDS = 210;
 
 export function limitAnswerWords(answer: string): string {
   const trimmedAnswer = answer.trim();
